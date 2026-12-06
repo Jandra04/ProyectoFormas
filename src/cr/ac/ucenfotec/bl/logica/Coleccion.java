@@ -1,5 +1,9 @@
 
-package logica;
+package cr.ac.ucenfotec.bl.logica;
+
+import cr.ac.ucenfotec.bl.entities.Cuerpo;
+import cr.ac.ucenfotec.bl.entities.Figura;
+import cr.ac.ucenfotec.bl.exceptions.FormaNoEncontradaException;
 
 import java.util.ArrayList;
 
@@ -22,7 +26,8 @@ public class Coleccion {
 
     public void setFiguras(ArrayList<Figura> figuras) {
         if (figuras == null || figuras.contains(null)) {
-            throw new IllegalArgumentException("La lista de figuras no es valida");
+            throw new IllegalArgumentException(
+                    "La lista de figuras no es valida");
         }
 
         this.figuras = new ArrayList<>(figuras);
@@ -34,7 +39,8 @@ public class Coleccion {
 
     public void setCuerpos(ArrayList<Cuerpo> cuerpos) {
         if (cuerpos == null || cuerpos.contains(null)) {
-            throw new IllegalArgumentException("La lista de cuerpos no es valida");
+            throw new IllegalArgumentException(
+                    "La lista de cuerpos no es valida");
         }
 
         this.cuerpos = new ArrayList<>(cuerpos);
@@ -43,7 +49,8 @@ public class Coleccion {
     // Agregar figura
     public void agregarFigura(Figura figura) {
         if (figura == null) {
-            throw new IllegalArgumentException("La figura no es valida");
+            throw new IllegalArgumentException(
+                    "La figura no es valida");
         }
 
         figuras.add(figura);
@@ -52,7 +59,8 @@ public class Coleccion {
     // Agregar cuerpo
     public void agregarCuerpo(Cuerpo cuerpo) {
         if (cuerpo == null) {
-            throw new IllegalArgumentException("El cuerpo no es valido");
+            throw new IllegalArgumentException(
+                    "El cuerpo no es valido");
         }
 
         cuerpos.add(cuerpo);
@@ -65,9 +73,9 @@ public class Coleccion {
             return;
         }
 
-        for (Figura figura : figuras) {
-            figura.imprimirInformacion();
-            System.out.println();
+        for (int i = 0; i < figuras.size(); i++) {
+            System.out.println("\nFigura " + (i + 1));
+            figuras.get(i).imprimirInformacion();
         }
     }
 
@@ -78,10 +86,80 @@ public class Coleccion {
             return;
         }
 
-        for (Cuerpo cuerpo : cuerpos) {
-            cuerpo.imprimirInformacion();
-            System.out.println();
+        for (int i = 0; i < cuerpos.size(); i++) {
+            System.out.println("\nCuerpo " + (i + 1));
+            cuerpos.get(i).imprimirInformacion();
         }
+    }
+
+    // Buscar figura por numero
+    public Figura buscarFigura(int numero)
+            throws FormaNoEncontradaException {
+
+        if (numero < 1 || numero > figuras.size()) {
+            throw new FormaNoEncontradaException(
+                    "No se encontro la figura seleccionada");
+        }
+
+        return figuras.get(numero - 1);
+    }
+
+    // Buscar cuerpo por numero
+    public Cuerpo buscarCuerpo(int numero)
+            throws FormaNoEncontradaException {
+
+        if (numero < 1 || numero > cuerpos.size()) {
+            throw new FormaNoEncontradaException(
+                    "No se encontro el cuerpo seleccionado");
+        }
+
+        return cuerpos.get(numero - 1);
+    }
+
+    // Modificar figura
+    public void modificarFigura(int numero, Figura nuevaFigura)
+            throws FormaNoEncontradaException {
+
+        buscarFigura(numero);
+
+        if (nuevaFigura == null) {
+            throw new IllegalArgumentException(
+                    "La nueva figura no es valida");
+        }
+
+        figuras.set(numero - 1, nuevaFigura);
+    }
+
+    // Modificar cuerpo
+    public void modificarCuerpo(int numero, Cuerpo nuevoCuerpo)
+            throws FormaNoEncontradaException {
+
+        buscarCuerpo(numero);
+
+        if (nuevoCuerpo == null) {
+            throw new IllegalArgumentException(
+                    "El nuevo cuerpo no es valido");
+        }
+
+        cuerpos.set(numero - 1, nuevoCuerpo);
+    }
+
+    // Eliminar figura
+    public void eliminarFigura(int numero)
+            throws FormaNoEncontradaException {
+
+        buscarFigura(numero);
+
+        figuras.remove(numero - 1);
+    }
+
+    // Eliminar cuerpo
+    public void eliminarCuerpo(int numero)
+            throws FormaNoEncontradaException {
+
+        buscarCuerpo(numero);
+
+        cuerpos.remove(numero - 1);
     }
 
     // Calcular area total

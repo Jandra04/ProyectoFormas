@@ -1,5 +1,5 @@
 
-package logica;
+package cr.ac.ucenfotec.bl.entities;
 
 public class Esfera extends Cuerpo {
 

@@ -1,5 +1,5 @@
 
-import interfazUsuario.Menu;
+import cr.ac.ucenfotec.ui.interfazUsuario.Menu;
 
 public class Main {
 
